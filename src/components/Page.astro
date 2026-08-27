@@ -1,0 +1,144 @@
+---
+import SmoothScroll from './SmoothScroll';
+import ScrollProgress from './ScrollProgress';
+import Navbar from './Navbar';
+import Hero from './Hero';
+import Manifesto from './Manifesto';
+import Services from './Services';
+import Differentials from './Differentials';
+import Process from './Process';
+import Experience from './Experience';
+import Testimonials from './Testimonials';
+import FAQ from './FAQ';
+import Contact from './Contact';
+import Footer from './Footer';
+import ConceptBanner from './ConceptBanner';
+---
+
+<SmoothScroll client:load />
+<ScrollProgress client:load />
+<Navbar client:load />
+<main id="topo">
+  <Hero client:load />
+  <Manifesto client:visible />
+  <Services client:visible />
+  <Differentials client:visible />
+  <Process client:visible />
+  <Experience client:visible />
+  <Testimonials client:visible />
+  <FAQ client:visible />
+  <Contact client:visible />
+</main>
+<Footer client:visible />
+<ConceptBanner client:load />
+
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..600&family=Figtree:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    /* Marca — atelier odontológico, creme quente + teal profundo + dourado sutil */
+    --surface-light: #F7F3EC;
+    --surface-elevated-light: #FFFFFF;
+    --text-on-light: #2A3A39;
+    --text-muted-on-light: #5C6B6A;
+    --heading-on-light: #15302E;
+    --accent-visual: #1F4E4C;
+    --accent-text-on-light: #1F4E4C;
+    --border-on-light: #E2DBCD;
+
+    --surface-dark: #15302E;
+    --surface-elevated-dark: #1F4E4C;
+    --text-on-dark: #EDE7DA;
+    --text-muted-on-dark: #B7C2BE;
+    --heading-on-dark: #F7F3EC;
+    --accent-text-on-dark: #D9B98A;
+
+    --accent-visual: #1F4E4C;
+    --accent-gold: #B8956A;
+    --accent-gold-soft: #D9B98A;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Figtree', system-ui, sans-serif;
+
+    --radius-control: 999px;
+    --radius-card: 18px;
+    --radius-stage: 28px;
+
+    --shadow-subtle: 0 1px 2px rgba(21, 48, 46, 0.06), 0 8px 24px rgba(21, 48, 46, 0.06);
+    --shadow-elevated: 0 4px 12px rgba(21, 48, 46, 0.08), 0 24px 60px rgba(21, 48, 46, 0.14);
+    --focus-ring: 0 0 0 3px rgba(184, 149, 106, 0.45);
+  }
+
+  html {
+    padding-top: 0 !important;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background: var(--surface-light);
+    color: var(--text-on-light);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  ::selection {
+    background: var(--accent-gold-soft);
+    color: var(--heading-on-light);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 4px;
+  }
+
+  /* Tokens locais por superfície */
+  .surface-light {
+    --local-surface: var(--surface-light);
+    --local-surface-elevated: var(--surface-elevated-light);
+    --local-heading: var(--heading-on-light);
+    --local-text: var(--text-on-light);
+    --local-muted: var(--text-muted-on-light);
+    --local-accent-text: var(--accent-text-on-light);
+    --local-border: var(--border-on-light);
+    background: var(--local-surface);
+    color: var(--local-text);
+  }
+  .surface-dark {
+    --local-surface: var(--surface-dark);
+    --local-surface-elevated: var(--surface-elevated-dark);
+    --local-heading: var(--heading-on-dark);
+    --local-text: var(--text-on-dark);
+    --local-muted: var(--text-muted-on-dark);
+    --local-accent-text: var(--accent-text-on-dark);
+    --local-border: rgba(237, 231, 218, 0.16);
+    background: var(--local-surface);
+    color: var(--local-text);
+  }
+
+  .surface-light :where(h1, h2, h3, h4, h5, h6),
+  .surface-dark :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--local-heading);
+  }
+
+  .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
+
+  /* Textura sutil de papel */
+  .paper-grain {
+    position: relative;
+  }
+  .paper-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: radial-gradient(rgba(21, 48, 46, 0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+  }
+</style>
